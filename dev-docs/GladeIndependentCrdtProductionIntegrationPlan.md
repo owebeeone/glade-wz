@@ -247,6 +247,11 @@ conformance do not discharge it (C evidence, "Directed interruption phase covera
   binary under a scratch target, and it is the owner's desk binary path.
 - **Evidence:** a witness that passes on its first run is qualification evidence.
   Only a compiling assertion failure that a source change then fixes is a RED.
+- **Open for IC-4 (owner, 2026-10-05):** every interrupted guarded receive is
+  permanent loss, so a dropped connection, a slow peer or a stop mid-round leaves
+  a converged replica permanently incomplete. IC-3 is reviewed against that rule as
+  designed; IC-4 decides before live activation whether it changes (ledger, "Owner
+  rulings — fix C's accept loop; the loss rule is an IC-4 question").
 
 ## Glade-only review efficiency trial
 

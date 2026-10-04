@@ -742,3 +742,42 @@ and push and finish C”. Three rulings:
 - **Finish C.** The five directed actual-peer interruption witnesses (HELLO/
   readiness, full inventory header, full inventory page, missing-request
   header/page, peer bundle receive) are closed before the review tuple freezes.
+
+## Owner ruling — three reviewers, each closing one A2 finding after its verdict
+
+On 2026-10-04 the owner ruled ("yes, go ahead with three") that the three
+aggregate reviewers also act as the substitute A2 closers, amending the ruling
+above that kept closers separate. The A2 findings map one to one onto the trial's
+reviewers: A2 Code to reviewer A (Code+Consistency), A2 State to reviewer B
+(State+Safety), A2 Surface to the cold Surface reviewer. Blindness is kept by
+sequence: each reviewer first files its blind C verdict with no earlier report in
+its prompt, and only then receives its A2 finding and counterexamples verbatim to
+verify on the frozen tuple, as a second step in the same session. Each closure
+record says it is an owner-authorized substitution, not originator verification.
+The Surface reviewer stays cold: three reviewers, not two, because the Surface
+read must not see code.
+
+## Owner rulings — fix C's accept loop; the loss rule is an IC-4 question
+
+The node gate's first run over IC-3 failed intermittently (2026-10-04/05). Test-side
+causes were fixed in Glade `8288614` (posix_spawn children briefly hold a copy of
+every parent descriptor, so an immediate reopen of a released root lock could be
+refused `Ownership`; test spawns and reopens are now fenced, test-only) and
+`88e8b50` (the ancestry witness's 1000 ms profile deadline expired under load).
+One production defect in C was found: `serve` in
+`glade/node/src/independent/node/exchange.rs` re-creates `replica.carrier.accept()`
+on every `select!` iteration, so each tick or finished task drops an inbound
+handshake in flight. On 2026-10-05 the owner ruled ("yes fix the accept loop, log
+the loss rule for IC-4"):
+
+- **Fix the accept loop** as a test-first correction to C before the review tuple
+  freezes. It is C's code, not accepted B's.
+- **The loss rule is an open IC-4 question, not an IC-3 change.** Every interrupted
+  guarded receive is retained as permanent loss, and "once lost, later successful
+  full inventories do not clear that loss" (design IC3-SYNC-004). C3a and the gate
+  showed it reached from a dropped connection, a peer slow to bind under a short
+  deadline, and a stop during a round: the replica's history converges, but it never
+  again reports a complete cut. IC-3 is reviewed against the rule as designed.
+  IC-4 MUST decide, before live activation, whether a receive that consumed no input
+  (or whose obligations a later complete exchange re-observes) may settle without
+  permanent loss, and what an operator does with a permanently incomplete replica.
