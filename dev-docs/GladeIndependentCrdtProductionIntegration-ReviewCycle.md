@@ -781,3 +781,41 @@ the loss rule for IC-4"):
   IC-4 MUST decide, before live activation, whether a receive that consumed no input
   (or whose obligations a later complete exchange re-observes) may settle without
   permanent loss, and what an operator does with a permanently incomplete replica.
+
+## C finished and frozen for the aggregate review
+
+On 2026-10-05 the C candidate froze at Glade `87d581fdd61d02050fab8eb07dbaff1516a6a96a`.
+Its evidence is `history/GladeIndependentCrdtProductionIntegrationC3a-Evidence.md`,
+with `C3a-SourcePins.json` and `C3a-RunLog.md.gz`. The evidence adds to the C
+evidence and does not accept anything.
+
+- **C3a.** The nine directed actual-peer cuts pass with exact durable outcomes:
+  - Before any guard, nothing is consumed.
+  - In a guarded phase, the guard or loss and the obligations are retained.
+  - Heals are automatic, with the cut's loss and nothing more.
+  - This closes the C evidence's remaining-work table except the selected-inbox /
+    native-dispatch row, whose evidence is unchanged.
+- **Node gate.** The gate's first runs over IC-3 found the following defects:
+
+  | Kind | Defect | Fix |
+  | --- | --- | --- |
+  | test harness | actual-binary staleness lookup | `a882177`, `3c19c7e` |
+  | test | spawn/lock-reopen fence | `8288614`, `2572948` |
+  | test | ancestry deadline | `88e8b50` |
+  | test | witness port race | `87d581f` |
+  | production | C's accept loop | `3c5466d`, under the ruling above |
+
+  Each fix has a recorded RED, except the deadline calibration. At `87d581f` the
+  gate passed 9/9 three consecutive times on both paths, 656 tests each. The six
+  downstream suites and `crdt-production` are green.
+- **Residuals.** These are recorded in the evidence, not closed:
+  - unfenced integration binaries;
+  - one witness's fixed initial wait under heavier-than-gate load;
+  - no dispatch-boundary cut;
+  - the duplicated test port allocator.
+- **Review tuple.** The settled tuple is the root commit that records this section.
+  - The three aggregate reviewers run there: A Code+Consistency, B State+Safety,
+    and a cold Surface reviewer.
+  - Each files its blind verdict, then closes its own A2 finding as a second step.
+  - The trial's measurements (dispatch count, distinct blocking roots, elapsed time
+    and tokens) are recorded at the verdict merge.
