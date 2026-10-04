@@ -857,6 +857,9 @@ nonarchitectural, so no cap is reached.
   change to accepted B code is re-verified by reviewer B.
 - **D2.** Clean refusal when the lifetime budgets are exhausted is IC-3. Obligation
   growth, compaction and GC are open IC-4 questions.
+- **D4 (R7).** Durable writers decode-verify an encoded image under the same
+  limits before selecting it. The pinned codec and the B1 qualification record
+  stay untouched, and encode/decode symmetry is left for a later codec revision.
 - **D3.** Go-ahead for remediation round 1 (of at most two). Re-verdicts come from
   the same reviewers with their context intact, plus a Surface re-check of
   NodeUsage.

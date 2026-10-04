@@ -151,23 +151,21 @@ nonarchitectural, except B's P1-3 option 2. No architectural cap is reached.
 
 - **Findings:** B's A2 State closure P2-1, on the original A2 R2 root. It is not a
   new root.
-- **Disposition.**
-  - `encode` and `encode_profile` run the same `T::preflight_value`, continuing the
-    budget from the outer scan.
-  - They refuse with `Capacity` at exactly the points where `decode` would.
-  - TypedUsage and TypedContract document the encode side.
-- **Closure tests:**
-  1. **Codec property.** For the root Operation item, name and depth boundaries,
-     the nested Candidate and TransferBundle fixtures and the repeated-operation
-     fixtures: `encode(v,L)` is Ok if and only if `decode(encode(v,L),L)` is Ok.
-     Show the RED first on the current encoder.
-  2. **B-level witness.** Grow an image whose interpreted count crosses
-     `decode.items` while its outer count does not. The checkpoint is refused
-     before intent and selection, the prior image reopens, and no `Committed` is
-     reported.
-- **Note.** The codec is pinned (27 vector pins and the B1 qualification record).
-  If an encode change touches pinned bytes, record that as a pin refresh. Do not
-  weaken any pin.
+- **Disposition (owner ruling D4, 2026-10-05: verify before selecting).**
+  - Every durable writer decode-verifies the encoded image under the same limits
+    before intent and selection. The writers are the disk pair's transact and
+    reserve paths, and any other path that selects encoded bytes for a later
+    reopen.
+  - An image that would not decode is `Refused`, the prior image stays selected,
+    and no `Committed` is reported.
+  - The pinned codec and the B1 qualification record are not touched.
+  - TypedUsage and TypedContract state that `encode` does not apply the
+    interpreted budget, and that durable writers verify.
+  - Codec encode/decode symmetry is logged for a later codec revision.
+- **Closure test (B's B-level witness).** Grow an image whose interpreted count
+  crosses `decode.items` while its outer count does not. The checkpoint is refused
+  before intent and selection, the prior image reopens, and no `Committed` is
+  reported. Show the RED first on the current writer.
 
 ## Nonblocking (P3), included in the same patch
 
@@ -196,6 +194,8 @@ nonarchitectural, except B's P1-3 option 2. No architectural cap is reached.
   declined.
 - **D2: log for IC-4.** Clean refusal at budget exhaustion is IC-3 (R2). Lifetime
   growth, compaction and GC are open IC-4 questions, beside the loss rule.
+- **D4: R7, verify before selecting.** Durable writers decode-verify before
+  selecting. The pinned codec and the B1 record stay untouched (see R7).
 - **D3: go-ahead.** Remediation round 1 starts.
   - **Who:** a drafter agent works in chunks. Each root gets a RED and a GREEN.
   - **Checks:** three consecutive node gates, then the downstream suites and
