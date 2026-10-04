@@ -178,11 +178,12 @@ nonarchitectural, except B's P1-3 option 2. No architectural cap is reached.
   - the stop and in-flight hazard (Surface P3-1).
 - **Loss-rule citations** (A P3-6). Cite IC3-GUARD-002 (Design line 441),
   IC3-SYNC-004 and IC3-CUT-001 in the ledger and in C3a-Evidence.
-- **A2 R4 residual** (A's A2 Code closure P3-1). `check-vectors.sh` refuses an
-  explicit empty argument, and `[""]` is added to both command forms in the
-  closed-options test.
+
 
 **Tracked, not in this patch:**
+- **A2 R4 residual** (A's A2 Code closure P3-1): `check-vectors.sh ""` selects
+  candidate mode. The script is one of the 27 pinned codec files, so under D4 it
+  waits for the next codec revision, alongside encode/decode symmetry.
 - Surface P3-1 behaviour (drain versus abort on stop);
 - Surface P3-3 to P3-9;
 - A P3-2 to P3-5.
