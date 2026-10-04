@@ -722,3 +722,23 @@ Historical accounting/caps and the Glade-only efficiency trial remain unchanged.
 The next LLM begins with the handoff document, verifies pins, closes necessary
 coverage gaps, then freezes its review tuple. These are local reproducible
 checkpoints; no push, live/default activation or Raft integration occurred.
+
+## Owner rulings at pickup — fresh A2 closers, push, finish C
+
+On 2026-10-04 the owner, picking up from the handoff, directed “fresh reviewers
+and push and finish C”. Three rulings:
+
+- **A2 closures by fresh reviewers.** The original A2 Code/State/Surface finding
+  owners ran in the previous LLM's chat and are unreachable from this one. The
+  owner rules that fresh closure reviewers, each given its originator's findings
+  and counterexamples verbatim, close them. This is an **owner-authorized
+  substitution**, not originator verification, and every closure record MUST say
+  so. It does not merge closures into the aggregate reviewers: closers stay
+  separate from the Code+Consistency, State+Safety and Surface reviewers, and
+  writer GREEN or aggregate GO still cannot stand in for a closure.
+- **Push.** The handoff checkpoint was pushed through GWZ: Glade `1be9be6` and
+  root `51621ae` are on GitHub. Nothing else changed by it: no acceptance, IC4,
+  live/default activation or Raft is claimed.
+- **Finish C.** The five directed actual-peer interruption witnesses (HELLO/
+  readiness, full inventory header, full inventory page, missing-request
+  header/page, peer bundle receive) are closed before the review tuple freezes.

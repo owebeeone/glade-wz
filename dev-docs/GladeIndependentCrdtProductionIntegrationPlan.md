@@ -217,6 +217,37 @@ activation deferral is not a Surface or canonical-vector waiver. Done: all requi
 axes GO, all findings independently closed, exact requirement coverage filed and local tree
 settled. Completion says bounded actual-node qualification, not IC-4 activation.
 
+### C3a. Directed actual-peer interruptions (added 2026-10-04)
+
+Added at the owner's "finish C". The design's IC3-SYNC-003 row requires a
+disconnect in every transfer phase. C's successful runs, B's disk cuts and carrier
+conformance do not discharge it (C evidence, "Directed interruption phase coverage
+— remaining work"). This step closes it before the review tuple freezes.
+
+- **Node under test:** the actual glade-node binary, `env_clear`,
+  `--independent-config`, real Iroh and disk.
+- **Peer:** an in-process actual replica, opened as `lifecycle` opens it (real
+  profile, `IrohCarrier`, disk session), driving the node's own exchange `round`.
+  Its link is the real Iroh link wrapped by a test-only `CarrierLink` that closes
+  it at an exact frame. The cut adds no production code.
+- **Cut points, by the peer's frame position:** HELLO (before its hello; after
+  its hello, before confirmation); readiness (before ready/busy); full inventory
+  header (before the header); full inventory page (after a non-empty header,
+  before its page); missing-request header and page (the same, in the request
+  phase); bundle receive (before the first bundle; after one of two).
+- **Each witness** stops the binary cleanly, opens its disk state and asserts the
+  exact durable outcome the design requires (IC3-SYNC-003/004 and the guard
+  table): no consumption in unguarded phases; in guarded phases the guard or
+  qualified loss is retained, no full cut is invented, obligations are kept.
+  Retry then heals automatically to equal history in both directions, without
+  resetting sticky incompleteness, orphan guards or permanent loss.
+- **Binary lookup:** the actual-binary library tests locate glade-node in their
+  own target directory and refuse one older than the source. The previous
+  hardcoded `CARGO_MANIFEST_DIR/target/debug/glade-node` ran a stale or foreign
+  binary under a scratch target, and it is the owner's desk binary path.
+- **Evidence:** a witness that passes on its first run is qualification evidence.
+  Only a compiling assertion failure that a source change then fixes is a RED.
+
 ## Glade-only review efficiency trial
 
 The owner authorized this local trial on 2026-10-04. It changes review dispatch
