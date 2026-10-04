@@ -819,3 +819,64 @@ evidence and does not accept anything.
   - Each files its blind verdict, then closes its own A2 finding as a second step.
   - The trial's measurements (dispatch count, distinct blocking roots, elapsed time
     and tokens) are recorded at the verdict merge.
+
+## Aggregate review at the frozen tuple — NO-GO; remediation round 1 (owner rulings D1–D3)
+
+The aggregate reviewers ran on 2026-10-05 at root
+`118f0718cfe1f28320b31ad00108c03f8c0bf92a` / Glade
+`87d581fdd61d02050fab8eb07dbaff1516a6a96a`. There were three fresh peer-blind
+reviewers. Each one closed its own A2 finding after filing its verdict.
+
+| Reviewer | Aggregate verdict | A2 substitute closure |
+| --- | --- | --- |
+| A Code+Consistency | Code NO-GO, Consistency NO-GO: P1-1, P2-1, P2-2; six P3 | Code GO: R1–R4 closed; R4 has a P3 residual |
+| B State+Safety | State NO-GO, Safety NO-GO: P1-1, P1-2, P1-3, P2-1, P2-2; one P3 | State NO-GO: R1, R3 closed; **R2 open**, with a P2 encode-side residual |
+| Surface (cold) | GO: nine P3 | Surface GO: R5, R6 closed |
+
+Every report is filed verbatim under `history/`:
+- the aggregate reports: `…Aggregate-Review{CodeConsistency,StateSafety,Surface}.md`;
+- the closures: `…TypedContract-Review{Code,State}-1.md` and `…TypedUsage-ReviewSurface-1.md`;
+- the generated prompts, filed beside them.
+
+**Blind convergence.** Two technical reviewers who could not see each other's work
+independently found three of the same blocking roots:
+- a refused settlement that is never discharged;
+- cancellation before a guard that still yields a guard and loss;
+- failed rounds retried every tick, which drain the finite budgets.
+
+All three reviewers flagged NodeUsage's silence on how far the loss rule reaches.
+
+**Remediation plan.** `history/GladeIndependentCrdtProductionIntegrationAggregate-RemPlan-1.md`
+maps every blocking finding to roots R1–R7, each with one disposition and one
+closure test. It lands as one merged patch. Every root was classified
+nonarchitectural, so no cap is reached.
+
+**Owner rulings (2026-10-05).**
+- **D1(b).** C observes the trusted cut once per round. B's `persist_observed`
+  skips the marker writes when the provider's cut equals the durable floor's. This
+  change to accepted B code is re-verified by reviewer B.
+- **D2.** Clean refusal when the lifetime budgets are exhausted is IC-3. Obligation
+  growth, compaction and GC are open IC-4 questions.
+- **D3.** Go-ahead for remediation round 1 (of at most two). Re-verdicts come from
+  the same reviewers with their context intact, plus a Surface re-check of
+  NodeUsage.
+
+**Trial measurements so far.** These are subagent figures from the harness. The
+token and time figures are cumulative per reviewer and include the closure step.
+
+| Reviewer | Tokens | Tool uses | Wall time |
+| --- | --- | --- | --- |
+| Surface | 215,094 | 21 | 19.7 min |
+| A | 494,344 | 141 | 29.2 min |
+| B | 483,167 | 98 | 28.9 min |
+
+- **Dispatches:** 3 reviewer dispatches and 3 closure follow-ups, run in parallel.
+- **Distinct blocking roots:** 7 (R1–R7).
+- **Repetitions:** none needed.
+- **Prompts:** generated twice before dispatch. The first generation's Object line
+  still listed the A2 counterexamples as in scope, so the config was corrected and
+  the prompts regenerated before any reviewer saw them.
+- **Blindness:** reports landed in the shared tree while other reviewers were still
+  running. Each reviewer that saw an untracked file reports it did not open it.
+  Future rounds should file reports outside the tree until every verdict is in.
+- **Savings:** none are claimed before the remediation round completes.

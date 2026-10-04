@@ -252,6 +252,11 @@ conformance do not discharge it (C evidence, "Directed interruption phase covera
   a converged replica permanently incomplete. IC-3 is reviewed against that rule as
   designed; IC-4 decides before live activation whether it changes (ledger, "Owner
   rulings — fix C's accept loop; the loss rule is an IC-4 question").
+- **Open for IC-4 (owner, 2026-10-05, ruling D2):** every full-inventory settle
+  retains one obligation per entry, and B's persist contract keeps every one, so
+  lifetime obligations, observations and guard history grow roughly quadratically
+  with edits. IC-3 refuses cleanly when a budget runs out (remediation R2). IC-4
+  MUST decide on growth, compaction and GC before live activation.
 
 ## Glade-only review efficiency trial
 
