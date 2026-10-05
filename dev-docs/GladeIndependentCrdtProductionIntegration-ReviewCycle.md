@@ -860,6 +860,14 @@ nonarchitectural, so no cap is reached.
 - **D4 (R7).** Durable writers decode-verify an encoded image under the same
   limits before selecting it. The pinned codec and the B1 qualification record
   stay untouched, and encode/decode symmetry is left for a later codec revision.
+- **D5 (quota).** Under weekly token-quota pressure, round 1's re-verdicts go to
+  fresh Sonnet reviewers rather than resuming A and B: Sonnet Code+Consistency,
+  Sonnet State+Safety, and a cold Sonnet Surface check of NodeUsage. Each is given
+  its axis's original findings, the remediation plan and the remediation diff,
+  and verifies every original counterexample on the new tuple. R6 also changed
+  accepted B's barrier code, which on its own calls for a fresh State reviewer.
+  This changes who verifies, not what must be verified. The caps are unchanged.
+  Drafters also run on Sonnet.
 - **D3.** Go-ahead for remediation round 1 (of at most two). Re-verdicts come from
   the same reviewers with their context intact, plus a Surface re-check of
   NodeUsage.
@@ -883,3 +891,23 @@ token and time figures are cumulative per reviewer and include the closure step.
   running. Each reviewer that saw an untracked file reports it did not open it.
   Future rounds should file reports outside the tree until every verdict is in.
 - **Savings:** none are claimed before the remediation round completes.
+
+## Round 1 chunk 1 landed; owner rulings D6–D7
+
+On 2026-10-05, chunk 1 landed as Glade `2aacbed`, `4c4c68d` and `d64121b`.
+- **R7:** done.
+- **R6:** done for HELLO/ready/header/guard.
+- **R5:** partly done; resume is no longer fatal.
+- **Gate:** 9/9, 661 tests per path. Downstream green.
+
+The drafter stopped correctly on two questions, which the owner resolved as follows.
+- **D6.** Historical verification is pure (see
+  `GladeEvidenceProviderClassification.md`). Its barrier, and `begin_ingress`'s
+  redundant pre-write, are skipped in chunk 2, each with a test proving the work is
+  pure. The barriers on the local-append path stay as accepted B; they are
+  GRR-001's scope.
+- **D7.** Round 1 lands R1, R4, R6 and R7. R2, R3 and R5's classification are
+  deferred to one design for settling uncertainty. The re-verdict is deferred until
+  after the GDL-062 extraction, when one fresh Sonnet review covers both. IC-3 stays
+  NO-GO, with those findings recorded as open.
+

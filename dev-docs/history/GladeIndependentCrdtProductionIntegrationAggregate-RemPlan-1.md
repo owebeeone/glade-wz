@@ -208,3 +208,43 @@ nonarchitectural, except B's P1-3 option 2. No architectural cap is reached.
     - The Surface reviewer re-checks the revised NodeUsage.
   - **Stop condition:** a third new architectural root identified by a reviewer
     stops the lane.
+
+## Round 1 progress and owner rulings D6–D7 (2026-10-05)
+
+**Chunk 1** (Glade `2aacbed`, `4c4c68d`, `d64121b`): the chunk-end gate passed 9/9,
+with 661 tests per path. Downstream is green.
+
+- **R7 done.** `PairStore::transact` and `create` decode-verify an image before
+  intent and selection. RED, then GREEN.
+- **R6 partly done.**
+  - `persist_observed` skips the barrier when the cut is unchanged.
+  - A round observes once, under the gate.
+  - An unchanged-cut round dropped from 140 marker cuts to 0 outside
+    `begin_ingress`.
+- **R5 partly done.** A refused re-offer at resume no longer fails the open.
+- **Two stops, both resolved below:**
+  - the residual marker writes at `begin_ingress` and around Verify/Seal;
+  - the Rejected classification, which IC3-CUT-002 does not define for refusals
+    that depend on state.
+
+**D6 — finish R6 by skipping the barrier for pure work.**
+- The classification is in [GladeEvidenceProviderClassification](../GladeEvidenceProviderClassification.md).
+- Historical verification is pure, and `begin_ingress`'s pre-write is redundant.
+- Chunk 2 therefore skips:
+  - `begin`/`retain_observed` around `Mode::Historical` Verify (`runtime.rs:121`);
+  - `begin_ingress`'s redundant pre-write when the cut is unchanged.
+- This extends D1(b) to those two B hunks. Each skip needs a test proving the work
+  is pure (no `PolicyClock::current` call, no provider-field change).
+- The barriers for Local verify, Seal, challenge, authenticate, the storage
+  prestart and recovery are unchanged. Those are GRR-001's scope.
+
+**D7 — round 1 scope and sequencing.** Round 1 lands R1, R4, R6 and R7, plus the
+non-fatal resume from R5.
+- **Deferred:** R2 (clean refusal when budgets run out), R3 (retry backoff and
+  bounded re-requests) and R5's classification. They go to one later design for
+  settling uncertainty, which also covers the loss rule, budgets/GC and GRR-001.
+- **No re-verdict now.** After the GDL-062 extraction, one fresh Sonnet review
+  covers round 1's remediation together with the changed authorization boundary.
+- **Status meanwhile.** IC-3 stays formally NO-GO. The deferred roots and B's P1-2
+  dispute (IC3-CUT-002) are carried as recorded open findings.
+
