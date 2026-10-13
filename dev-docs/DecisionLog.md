@@ -70,6 +70,84 @@ G* design work.
 
 ## Notes
 
+GDL-063 — Owner development-recovery selection, 2026-10-05: refine GDL-059's
+proposed workaround into a bounded **fresh replica replacement and peer reseed**
+path for explicitly disposable development state after an unresolved R6 authority
+observation blocks normal reopen. Use existing qualified recovery first where
+available. Do not ignore or clear the old marker and resume the old instance.
+Replacement uses normal authorized provisioning/synchronization for the same
+resource, with fresh local bookkeeping that cannot reuse old operation IDs.
+R5's unfinished-item accounting is distinct: it does not require replacement,
+and discarding the old replica does not classify its obligations as completed.
+Peer-retained history keeps original identities/receipts; local-only edits may
+be lost, and the replacement MUST NOT claim complete recovery of the old replica.
+The [Replica Recovery Project](GladeReplicaRecoveryProject.md) captures scope and
+the focused kill/reset/rejoin witness. Reuse existing protocol paths; dynamic
+enrollment is out of scope. Proceed only as a prudent small workaround; if reuse
+requires substantial protocol redesign, stop and report rather than expanding
+this tranche. Proper non-destructive recovery remains deferred and release-blocking.
+This selects direction, not implemented/qualified reset behavior, automatic
+deletion on generic errors, live storage deletion or a closed review finding.
+GDL-062's interface-first mainline sequencing remains unchanged.
+
+GDL-062 — Owner delivery sequence, 2026-10-05: pause broader Glade mainline
+development for a bounded authorization/key-provider interface extraction.
+Implement the two interfaces with concrete adapters that preserve today's
+development behavior, then resume mainline while the independent projects grow.
+The [Authorization Project](GladeAuthorizationProject.md#owner-selected-sequencing-interfaces-before-broader-glade-work)
+defines custody/pending-request/evidence/restart boundaries and exit criteria;
+the [Key Management Subproject](KeyManagementProject.md) supplies the signing seam.
+Actual Glade consumers and relevant conformance, authorization, persistence,
+restart and exchange checks MUST pass through the adapters. Existing findings,
+historical receipt guarantees and protected-observation behavior remain binding.
+Full lifecycle services, production keystores and robust recovery are not needed
+to complete this tranche. Review the changed boundary once; reuse unchanged
+evidence without treating later contract changes as preapproved. Recorded in the
+[active IC-3 plan](GladeIndependentCrdtProductionIntegrationPlan.md); no source
+extraction, process interruption, completed test/review, commit or push is claimed.
+
+GDL-061 — Owner project direction, 2026-10-05: document a separate
+[Key Management Subproject](KeyManagementProject.md) within the independent
+authorization effort. It owns private-key generation, protection, signing and
+replacement/recovery/retirement mechanics behind a replaceable provider contract.
+Authorization retains identity-binding approval and permission policy; Glade
+retains operation enforcement and durable evidence integration. State-machine
+logic uses explicit effects/results, not raw private-key state or ambient I/O.
+The owner has now authorized writing down the API/state-machine/key-subproject
+discussion after the earlier verbal-only pause. No API signatures, repository,
+keystore, key ceremony, threshold algorithm or production extraction is selected
+or implemented by this document. The related GDL-060 brief is updated accordingly.
+
+GDL-060 — Owner architecture direction, 2026-10-05: make authorization and
+permission lifecycle an independently owned project outside Glade core:
+[Resource Authorization Project](GladeAuthorizationProject.md). It owns grant,
+revoke, expiry/renewal, authority coordination, keys and provider recovery.
+Glade supplies exact operation context, enforces provider outcomes and retains
+request-bound evidence required for durable admission and historical receipts.
+Existing evidence contracts provide a starting boundary, but the node's concrete
+provider and Records custody remain coupled; no extraction is complete. A local
+injected implementation remains possible; no online per-request oracle, generic
+JWT replacement, new wire format or quorum-signing mechanism is selected.
+The related storage recovery/reset work remains in the separate
+[Replica Recovery Project](GladeReplicaRecoveryProject.md). Contracts, package
+names, repository placement and release qualification remain open. No production
+source, dependency, activation or review verdict is changed by this record.
+
+GDL-059 — Owner direction, 2026-10-05: prioritize getting the unreleased Glade
+development system working end to end. Track unresolved protected-observation
+restart refusal as a separate, release-blocking **replica recovery project**:
+[project brief and issue GRR-001](GladeReplicaRecoveryProject.md). A deliberately
+disposable development reset/fresh provision/peer-reseed path is the proposed
+near-term workaround, accepting loss of edits no surviving peer retained; it is
+not yet implemented or qualified. Permanent journal/barrier/restricted-mode and
+smaller-scope alternatives remain open. A live storage lock is not an automatic
+deletion trigger. The related missed-revocation/freshness issue during downtime
+or healthy disconnection is also captured; bounded offline windows versus fresh
+authority requirements remain explicit selection questions. Deferral does not
+repair authority uncertainty, close reviewer
+findings, change old receipts or assert IC-3 acceptance. No production activation,
+storage deletion or release follows from this decision record.
+
 GDL-058 — Owner decision, 2026-10-04: **redesign** the independent CRDT
 storage-outcome lifecycle after the review-loop's third-architectural-root stop,
 rather than accepting the known defect. The

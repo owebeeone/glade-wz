@@ -15,7 +15,7 @@ members:
     path: glade
     source_id: src_glade
     source_kind: git
-    commit: d64121b514176b9840ce80dbe09642122ce16753
+    commit: 264884a3626884500adcc145ed87da69db55f93f
     branch: main
     detached: false
     dirty: false

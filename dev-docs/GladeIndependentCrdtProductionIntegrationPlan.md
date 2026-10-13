@@ -7,6 +7,30 @@ records exact pins, prompts, verbatim reports, merged findings and caps. Complet
 new review/evidence files go under dev-docs/history. Existing/archive files and
 references MUST remain unchanged; this is not a repair of the documentation move.
 
+## Owner sequencing update — 2026-10-05
+
+Broader Glade mainline development is paused in the delivery sequence for a
+bounded interface extraction: implement replaceable authorization and key
+providers with adapters preserving today's development behavior. The
+[Authorization Project](GladeAuthorizationProject.md#owner-selected-sequencing-interfaces-before-broader-glade-work)
+defines the tranche and exit criteria; the
+[Key Management Subproject](KeyManagementProject.md) owns the signing/custody seam.
+GDL-062 in the [Decision Log](DecisionLog.md) records the owner selection.
+
+Resume mainline after actual Glade consumers use those providers and relevant
+conformance, authorization, persistence, restart and exchange checks pass.
+Existing findings, qualification gates and recovery limitations remain open;
+this changes sequencing, not current runtime guarantees or review verdicts.
+Full renewal/revocation services, production keystores and robust recovery stay
+separate later work. This document update does not stop any running process.
+
+GDL-063 selects the separate, bounded
+[development replica replacement/reseed direction](GladeReplicaRecoveryProject.md#separate-development-workaround)
+for unrecoverable R6 observations. It reuses authorized fresh startup and peer
+sync, does not ignore old markers or resolve R5 by inventing rejection labels,
+and remains unimplemented/unqualified. This does not reorder the interface-first
+tranche or close existing findings.
+
 ## Outcome and exclusions
 
 Deliver genuine scoped authorization, owned LocalProcessRestart custody/recovery
