@@ -96,7 +96,7 @@ members:
     path: glial
     source_id: src_glial
     source_kind: git
-    commit: d098f693996970e4305ba319f5e126ed8dfa0f00
+    commit: d65c3687255de316281eb464776dc5ca60f9effc
     branch: main
     detached: false
     dirty: false
