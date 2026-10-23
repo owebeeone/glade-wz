@@ -60,7 +60,7 @@ members:
     path: glade-decl-ts
     source_id: src_glade_decl_ts
     source_kind: git
-    commit: a393ecb4cff3c4d66ce9a545193c2167b08e82a6
+    commit: 681db3bcc7934f64750840fea94a4fdd311edb28
     branch: main
     detached: false
     dirty: false
@@ -114,7 +114,7 @@ members:
     path: grip-core
     source_id: src_grip_core
     source_kind: git
-    commit: e5febd19bbe6a3a0e605e9dd89cc96ef4dad2584
+    commit: 42746658237c11a72e4e77b5236957441a225869
     branch: main
     detached: false
     dirty: false
@@ -123,7 +123,7 @@ members:
     path: grip-react
     source_id: src_grip_react
     source_kind: git
-    commit: c13b8a75e88e33cd8dcaf5222a06c76d4370d010
+    commit: 2a42485c95a40d81f527db5f246cb5c6d8b579c0
     branch: main
     detached: false
     dirty: false
@@ -132,7 +132,7 @@ members:
     path: grip-react-demo
     source_id: src_grip_react_demo
     source_kind: git
-    commit: 5a17ea47dfd01ca532f9377335385018ed7c67fd
+    commit: 7a4030d8ed027422b1fa72ca7e5ccc095ebf3803
     branch: main
     detached: false
     dirty: false
