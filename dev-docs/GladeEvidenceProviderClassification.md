@@ -1,6 +1,6 @@
 # Evidence provider call classification
 
-Date: 2026-10-05. Status: **analysis of the current source at Glade `d64121b`**.
+Date: 2026-10-05. Status: **step-0 analysis of the current source at Glade `d64121b`. Custody placement awaits an owner decision; (A) is recommended**.
 
 This document is an input to three pieces of work:
 - the GDL-062 authorization and key-provider extraction;
@@ -94,6 +94,65 @@ signature and shape check. Neither makes a call impure.
 - exchange HELLO and inventory headers.
 
 Writer keys are client-side. The Iroh endpoint seed stays with transport.
+
+## Custody map
+
+`GenuineEvidence<P>` (`auth/provider.rs:36-46`) holds the following state. None of it
+is durable in the provider itself. Records persists it and restores it at open.
+
+| State | Field | Durable home | Restored at open |
+| --- | --- | --- | --- |
+| Trust configuration: root key, node seed, descriptor, identity, limits, session capacity | `config` | Node profile | Constructor |
+| Creation intent: storage class and others | `intent` | Profile / creation intent | Constructor |
+| Certificate registry | `certificates` | Profile | Constructor (`operations.rs:37`) |
+| Policy/clock source | `source: P` | Injected (`CurrentSource`, a fixed cut) | Construction |
+| Observed policy and time floors | `observed_policy`, `observed_time_floor` | Floor envelope `issuance` (`policy_generation`, `policy_digest`, `time_floor_ms`) | `records.rs:243-247` |
+| Local session/challenge custody | `sessions` | Records image `sessions`, written at `authentication.rs:72` and `runtime.rs:29`, compared at `authentication.rs:123` | `restore_sessions` (`auth/custody.rs`), signature-validated, from `records.rs:226-242` |
+| Writer authorization awaiting verify | `authorized` | Not stored as itself. Rebuilt from retained pending admission queries in the image | Cleared by `restore_sessions`, rebuilt by `records/evidence_recovery.rs` |
+| Verified admissions awaiting seal | `sealable` | Same as `authorized` | Same as `authorized` |
+
+**Coupling to remove.** Records reads and writes provider fields directly. A
+replaceable provider cannot permit that.
+- **`authorized` and `sealable`:**
+  - inserted by `evidence_recovery.rs:22` and `:38`;
+  - removed by `evidence_recovery.rs:44` and `:48` and by `runtime.rs:95-96`.
+- **`observed_*`:** assigned by `records.rs:243-247`.
+- **`sessions`:** restored through `restore_sessions`.
+- **`local_facts`:** `bindings::local_facts(&mut session.evidence, ..)` runs
+  provider checks on behalf of recovery.
+- **Concrete type:** `DiskSession` stores the concrete `GenuineEvidence<P>`, not a
+  provider interface.
+
+## Step-0 decision: where custody lives
+
+**(A) Recommended: Records keeps durable custody, and the provider becomes an explicit state machine.**
+- The provider's mutable state (`sessions`, `authorized`, `sealable` and the
+  observed floors) becomes one explicit, serializable provider-state value.
+- Each operation takes the state and a request, and returns a decision, a new
+  state and effects:
+  - signing, through the key provider;
+  - a current-cut read, through the policy/clock source.
+- Records persists the state value inside its existing image and floor writes, and
+  keeps the marker and barrier semantics.
+- Records stops touching provider fields. Recovery's rebuild of `authorized` and
+  `sealable` becomes a provider operation over the retained queries.
+- This matches the Authorization and Key Management briefs ("explicit
+  effects/results, not raw private-key state or ambient I/O"). It keeps GRR-001
+  wholly on the Records side.
+- Most of the extraction is then making hidden state explicit, rather than moving
+  persistence.
+
+**(B) The provider owns custody with its own persistence and recovery contract.**
+- This gives more independence, but crash and recovery semantics then exist in two
+  components.
+- A marker or recovery fix would have to coordinate both, which is the harder
+  version of GRR-001.
+- It also needs a new durable format and its own representation qualification.
+
+The two parts of the provider have different needs:
+- The **pure historical verifier** needs neither option. It has no state.
+- The **key provider** needs only a signing effect and a capability for configured
+  keys.
 
 ## Limits
 

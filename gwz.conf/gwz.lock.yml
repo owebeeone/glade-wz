@@ -15,7 +15,7 @@ members:
     path: glade
     source_id: src_glade
     source_kind: git
-    commit: 264884a3626884500adcc145ed87da69db55f93f
+    commit: 32b3d0c5d368f3f34d1d9683eea2d2b1b8abc17c
     branch: main
     detached: false
     dirty: false
@@ -96,7 +96,7 @@ members:
     path: glial
     source_id: src_glial
     source_kind: git
-    commit: 348eed97cd1ee4f677ea2866dfabe5a81cbebee1
+    commit: d098f693996970e4305ba319f5e126ed8dfa0f00
     branch: main
     detached: false
     dirty: false
@@ -114,7 +114,7 @@ members:
     path: grip-core
     source_id: src_grip_core
     source_kind: git
-    commit: 9889655217649d15f1797f29a9bfb795f04691a8
+    commit: 42746658237c11a72e4e77b5236957441a225869
     branch: main
     detached: false
     dirty: false
@@ -123,7 +123,7 @@ members:
     path: grip-react
     source_id: src_grip_react
     source_kind: git
-    commit: c13b8a75e88e33cd8dcaf5222a06c76d4370d010
+    commit: bef2981b9782a7023a864a2c69c3ec65923dc42a
     branch: main
     detached: false
     dirty: false
@@ -132,7 +132,7 @@ members:
     path: grip-react-demo
     source_id: src_grip_react_demo
     source_kind: git
-    commit: c1bf60df3d4f56fc1c5faa2bb5c8c6692e98816d
+    commit: 1cbd5726e9c7914f6b8aac9a7b419662e64b7a28
     branch: main
     detached: false
     dirty: false
@@ -168,7 +168,7 @@ members:
     path: taut-shape-ts
     source_id: src_taut_shape_ts
     source_kind: git
-    commit: 1f2d6c4a9f7049afb7c0b183338cbf82d2618db3
+    commit: 74597e5e3a1d3845e93644866b97b68080f4bbbe
     branch: main
     detached: false
     dirty: false
