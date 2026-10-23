@@ -33,7 +33,7 @@ members:
     path: glade-decl
     source_id: src_glade_decl
     source_kind: git
-    commit: 3d109177a222d23ebbf904d6329e186d1134d32c
+    commit: 263587d2c0260fb6b118d23b055b72d4da44955a
     branch: main
     detached: false
     dirty: false
@@ -51,7 +51,7 @@ members:
     path: glade-decl-rs
     source_id: src_glade_decl_rs
     source_kind: git
-    commit: b85044e1f6631114dbb290c02298e644f8363055
+    commit: cf00dbe64570794032d898f33e2cf3ea8b368c85
     branch: main
     detached: false
     dirty: false
@@ -60,7 +60,7 @@ members:
     path: glade-decl-ts
     source_id: src_glade_decl_ts
     source_kind: git
-    commit: 681db3bcc7934f64750840fea94a4fdd311edb28
+    commit: 79d412598130f19c94fbc8369a9bc3606027b05f
     branch: main
     detached: false
     dirty: false
@@ -96,7 +96,7 @@ members:
     path: glial
     source_id: src_glial
     source_kind: git
-    commit: 328de73e80f84f9830e75d832c711b9066d53d95
+    commit: 846d3770ce4b4d9193b2daa5119c1fc599542ae5
     branch: main
     detached: false
     dirty: false
