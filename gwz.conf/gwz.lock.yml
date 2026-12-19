@@ -96,8 +96,8 @@ members:
     path: glial
     source_id: src_glial
     source_kind: git
-    commit: 9d2faee7aa531f0ec5b46754b8e52b95abdf7ebd
-    branch: main
+    commit: 79f49228e6f005f8c55caff704f1e5b450492291
+    branch: codex/taut-012-glade-review
     detached: false
     dirty: false
     materialized: true
